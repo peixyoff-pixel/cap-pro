@@ -1,0 +1,107 @@
+[
+  {
+    "name": "Use the mobile editor from import through export",
+    "sanity": true,
+    "viewport": "mobile",
+    "covers": [
+      "media import validation",
+      "preview and multi-clip timeline",
+      "trim split crop speed color effects text motion transitions",
+      "audio volume and fades",
+      "full timeline WebM export",
+      "visible save-video fallback"
+    ],
+    "description": "Verifies the main editing workflow remains reachable from a phone viewport and produces a saved render when browser recording is supported.",
+    "steps": [
+      "Create a project and import a supported video and photo",
+      "Confirm both items appear in the timeline and preview",
+      "Adjust crop, trim, split, speed, color, effects, text and transitions",
+      "Import a music track and adjust its volume",
+      "Open export setup, render the timeline and use Save video if the automatic download does not start"
+    ],
+    "expected": "The clips and music can be edited, the timeline exports a WebM file in a supported browser, and a visible Save video link remains available."
+  },
+  {
+    "name": "Save, open and delete multiple local projects",
+    "viewport": "mobile",
+    "covers": [
+      "multiple project persistence",
+      "open and delete saved project",
+      "IndexedDB media restoration",
+      "last-opened recovery",
+      "music-only project visibility",
+      "delete active recovery copy"
+    ],
+    "description": "Verifies projects and their media are stored on this device and can be managed from Library.",
+    "steps": [
+      "Create Project Alpha and import a photo",
+      "Start a new project and create Project Beta with a video",
+      "Open Library and confirm both projects are listed",
+      "Open Project Alpha and confirm its photo returns to the timeline",
+      "Delete Project Beta after confirmation",
+      "Reload and confirm the last opened Project Alpha is restored",
+      "Create a music-only project and confirm it appears in Library",
+      "Delete the active music-only project and reload"
+    ],
+    "expected": "Separate projects remain listed and reopen with their local media, the last opened project is recovered, audio-only projects appear, and a deleted active project is not restored."
+  },
+  {
+    "name": "Apply template presets across the whole project",
+    "viewport": "desktop",
+    "covers": [
+      "workspace navigation",
+      "template filtering and applying",
+      "preset applied to every clip",
+      "AI Lab on-device helpers",
+      "appearance preferences"
+    ],
+    "description": "Verifies a selected template preset applies consistent editing settings across all current project clips.",
+    "steps": [
+      "Create a project and import two supported video clips",
+      "Open Templates and search for Gaming Velocity",
+      "Apply Gaming Velocity and return to the editor",
+      "Select each clip and confirm the shared vertical crop and velocity settings",
+      "Open AI Lab and run Quick Enhance",
+      "Open Settings, switch appearance and return to the editor"
+    ],
+    "expected": "The template applies its crop, aspect and speed preset to each clip, and local creative helpers and appearance controls remain usable."
+  },
+  {
+    "name": "Filter Library content and manage saved projects",
+    "viewport": "mobile",
+    "covers": [
+      "Library search",
+      "Library All Video Photo Projects filters",
+      "saved project opening",
+      "project deletion confirmation",
+      "active project media list"
+    ],
+    "description": "Verifies Library filters show the matching local project or active media records.",
+    "steps": [
+      "Import one image and one video into a project",
+      "Open Library and choose Photo",
+      "Confirm only the image is listed",
+      "Choose Video and confirm only the video is listed",
+      "Choose Projects and open a saved project",
+      "Search for a known media filename"
+    ],
+    "expected": "Photo and Video filters show the matching media type, Projects shows saved project records, and search narrows the visible content."
+  },
+  {
+    "name": "Reject unsupported media and protect destructive project actions",
+    "viewport": "mobile",
+    "covers": [
+      "unsupported media validation",
+      "delete confirmation",
+      "cancelled destructive action"
+    ],
+    "description": "Verifies unsupported files are rejected and cancelled project deletion leaves saved work intact.",
+    "steps": [
+      "Open a new project and choose a non-media file",
+      "Confirm a supported-media message appears",
+      "Open Library and choose Delete on a saved project",
+      "Cancel the confirmation"
+    ],
+    "expected": "Unsupported files are not added and cancelling deletion leaves the saved project available."
+  }
+]
