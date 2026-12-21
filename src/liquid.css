@@ -1,0 +1,313 @@
+/* Liquid Glass layer: translucent blurred materials, specular edges, floating capsule tab bar, tinted glass buttons. */
+
+/* Cap Kai workspace refresh — calm ChatGPT-like workspace + focused mobile editor. */
+#root .ck-app {
+  --ck-ink: #172033;
+  --ck-muted: #718096;
+  --ck-blue: #3478f6;
+  --ck-blue-soft: rgba(52,120,246,.11);
+  --ck-surface: rgba(255,255,255,.88);
+  --ck-stroke: rgba(111,129,157,.16);
+  color: var(--ck-ink);
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(105,164,255,.16), transparent 34%),
+    radial-gradient(ellipse at 96% 8%, rgba(173,139,255,.13), transparent 30%),
+    #f5f7fb !important;
+}
+#root .ck-app.dark {
+  --ck-ink: #eef3ff;
+  --ck-muted: #9aa8bd;
+  --ck-blue: #78aaff;
+  --ck-blue-soft: rgba(88,145,255,.16);
+  --ck-surface: rgba(25,32,47,.9);
+  --ck-stroke: rgba(192,207,235,.12);
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(48,104,190,.2), transparent 34%),
+    radial-gradient(ellipse at 96% 8%, rgba(117,75,180,.16), transparent 30%),
+    #0d1320 !important;
+}
+#root .ck-app .ck-topbar {
+  height: 64px !important;
+  padding-inline: clamp(14px,3vw,34px) !important;
+  background: rgba(250,252,255,.82) !important;
+  border-bottom: 1px solid var(--ck-stroke) !important;
+}
+#root .ck-app.dark .ck-topbar { background: rgba(15,21,34,.82) !important; }
+#root .ck-app .ck-brand { gap: 10px !important; font-size: 14px !important; letter-spacing: .08em !important; }
+#root .ck-app .ck-brand-mark { width: 34px !important; height: 34px !important; border-radius: 11px !important; }
+#root .ck-app .ck-app-body { grid-template-columns: 218px minmax(0,1fr) !important; }
+#root .ck-app .ck-sidebar {
+  top: 64px !important; height: calc(100vh - 64px) !important;
+  padding: 22px 13px !important; gap: 6px !important;
+  background: rgba(248,250,255,.72) !important;
+  border-right: 1px solid var(--ck-stroke) !important;
+}
+#root .ck-app.dark .ck-sidebar { background: rgba(14,20,33,.74) !important; }
+#root .ck-app .ck-side-link { min-height: 44px !important; border-radius: 12px !important; padding-inline: 13px !important; font-size: 13px !important; }
+#root .ck-app .ck-side-link.active { background: var(--ck-blue-soft) !important; color: var(--ck-blue) !important; box-shadow: inset 3px 0 var(--ck-blue) !important; }
+#root .ck-app .ck-content { max-width: 1180px !important; padding: 36px clamp(18px,4vw,54px) 92px !important; }
+#root .ck-app .ck-home-heading {
+  min-height: 190px !important; padding: clamp(22px,3vw,34px) !important;
+  border: 1px solid var(--ck-stroke) !important; border-radius: 26px !important;
+  background: linear-gradient(115deg,rgba(255,255,255,.94),rgba(237,244,255,.86)) !important;
+  box-shadow: 0 14px 42px rgba(32,55,95,.07) !important;
+}
+#root .ck-app.dark .ck-home-heading { background: linear-gradient(115deg,rgba(31,42,62,.96),rgba(25,34,54,.9)) !important; }
+#root .ck-app .ck-home-heading h1 { max-width: 650px !important; font-size: clamp(30px,4vw,44px) !important; line-height: 1.06 !important; letter-spacing: -.045em !important; }
+#root .ck-app .ck-home-heading p, #root .ck-app .ck-page-heading p { max-width: 580px; line-height: 1.65 !important; }
+#root .ck-app .ck-primary-button, #root .ck-app .ck-create-button, #root .ck-app .ck-apply-button {
+  min-height: 43px !important; padding-inline: 17px !important; border-radius: 13px !important;
+  background: linear-gradient(135deg,#4d91ff,#386be8) !important;
+  box-shadow: 0 7px 18px rgba(52,120,246,.2) !important;
+}
+#root .ck-app .ck-create-tile, #root .ck-app .ck-template-card, #root .ck-app .ck-ai-card,
+#root .ck-app .ck-profile-card, #root .ck-app .ck-recent-project, #root .ck-app .ck-empty-state,
+#root .ck-app .ck-library-list > button, #root .ck-app .ck-saved-project-row {
+  border: 1px solid var(--ck-stroke) !important;
+  border-radius: 18px !important;
+  background: var(--ck-surface) !important;
+  box-shadow: 0 8px 26px rgba(34,53,88,.045) !important;
+}
+#root .ck-app.dark :is(.ck-create-tile,.ck-template-card,.ck-ai-card,.ck-profile-card,.ck-recent-project,.ck-empty-state,.ck-library-list > button,.ck-saved-project-row) {
+  background: rgba(26,34,50,.9) !important;
+  box-shadow: 0 8px 26px rgba(0,0,0,.12) !important;
+}
+#root .ck-app .ck-create-tile { min-height: 112px !important; border-radius: 17px !important; }
+#root .ck-app .ck-create-icon { border-radius: 14px !important; }
+#root .ck-app .ck-section-heading { margin-bottom: 14px !important; }
+#root .ck-app .ck-section-heading h2 { font-size: 19px !important; letter-spacing: -.025em !important; }
+#root .ck-app .ck-template-grid { grid-template-columns: repeat(3,minmax(0,1fr)) !important; gap: 16px !important; }
+#root .ck-app .ck-template-card { padding-bottom: 14px !important; }
+#root .ck-app .ck-template-art { height: 148px !important; }
+#root .ck-app .ck-template-card > b { margin-inline: 13px !important; font-size: 12px !important; }
+#root .ck-app .ck-template-card > small { margin-inline: 13px !important; font-size: 10px !important; }
+#root .ck-app .ck-ai-grid { gap: 14px !important; }
+#root .ck-app .ck-ai-card { min-height: 150px !important; padding: 18px !important; }
+#root .ck-app .ck-profile-card { padding: 28px !important; }
+#root .ck-app .ck-search { min-height: 44px !important; border-radius: 14px !important; }
+#root .ck-app .ck-category-strip { gap: 8px !important; padding-block: 8px 14px !important; }
+#root .ck-app .ck-category-strip button { min-height: 34px !important; padding-inline: 14px !important; font-size: 12px !important; }
+#root .ck-app .ck-mobile-nav { display: none !important; }
+
+/* Editor: clear hierarchy, dark preview, tactile tool dock and readable timeline. */
+#root .ck-app .ck-editor {
+  min-height: 100dvh !important;
+  background: #101522 !important;
+  color: #f4f7ff !important;
+}
+#root .ck-app .ck-editor-topbar {
+  min-height: 58px !important; padding: 8px 16px !important; gap: 12px !important;
+  background: rgba(17,24,38,.94) !important;
+  border-bottom: 1px solid rgba(255,255,255,.09) !important;
+}
+#root .ck-app .ck-editor-topbar input { color: #f4f7ff !important; }
+#root .ck-app .ck-save-state { color: #a8b5c9 !important; }
+#root .ck-app .ck-editor-main { gap: 12px !important; padding: 14px !important; }
+#root .ck-app .ck-tool-rail, #root .ck-app .ck-inspector, #root .ck-app .ck-timeline {
+  background: #1a2232 !important; border: 1px solid rgba(255,255,255,.08) !important;
+  border-radius: 17px !important; box-shadow: 0 12px 30px rgba(0,0,0,.18) !important;
+}
+#root .ck-app .ck-tool-rail button { color: #aab7cc !important; border-radius: 12px !important; }
+#root .ck-app .ck-tool-rail button.active { background: rgba(73,139,255,.18) !important; color: #83b5ff !important; }
+#root .ck-app .ck-preview-area { background: #070b12 !important; border: 1px solid rgba(255,255,255,.1) !important; border-radius: 18px !important; }
+#root .ck-app .ck-preview-toolbar, #root .ck-app .ck-preview-controls { color: #eaf0fb !important; }
+#root .ck-app .ck-inspector-heading, #root .ck-app .ck-timeline-top { color: #f3f6ff !important; }
+#root .ck-app .ck-inspector-heading b, #root .ck-app .ck-timeline-top b { color: #f3f6ff !important; }
+#root .ck-app .ck-control-label, #root .ck-app .ck-inspector-label, #root .ck-app .ck-inspector-note, #root .ck-app .ck-inspector-empty { color: #aab7cc !important; }
+#root .ck-app .ck-control-label b { color: #86b7ff !important; }
+#root .ck-app .ck-track-name, #root .ck-app .ck-track-lane { background: #111a29 !important; }
+#root .ck-app .ck-timeline-clip { background: linear-gradient(135deg,#3887ff,#5965e8) !important; }
+#root .ck-app .ck-timeline-actions button { color: #a8caff !important; background: rgba(255,255,255,.07) !important; border: 1px solid rgba(255,255,255,.1) !important; }
+
+/* Responsive workspace and full-width editor toolbar for phones. */
+@media (max-width: 900px) {
+  #root .ck-app .ck-app-body { grid-template-columns: 1fr !important; }
+  #root .ck-app .ck-sidebar { display: none !important; }
+  #root .ck-app .ck-mobile-nav {
+    display: flex !important; position: fixed !important; z-index: 60 !important;
+    left: 10px !important; right: 10px !important; bottom: calc(8px + env(safe-area-inset-bottom)) !important;
+    width: auto !important; max-width: none !important; min-height: 62px !important;
+    padding: 5px !important; gap: 2px !important;
+    border: 1px solid rgba(255,255,255,.72) !important; border-radius: 21px !important;
+    background: rgba(248,251,255,.86) !important;
+    box-shadow: 0 12px 34px rgba(35,55,90,.17) !important;
+    backdrop-filter: blur(24px) saturate(180%) !important;
+  }
+  #root .ck-app.dark .ck-mobile-nav { background: rgba(24,31,47,.9) !important; border-color: rgba(255,255,255,.12) !important; }
+  #root .ck-app .ck-mobile-nav button {
+    flex: 1 1 0 !important; min-width: 0 !important; display: flex !important;
+    align-items: center !important; justify-content: center !important; flex-direction: column !important;
+    gap: 3px !important; padding: 4px 1px !important; border-radius: 15px !important;
+    color: #738198 !important; font-size: 9px !important; font-weight: 600 !important;
+  }
+  #root .ck-app .ck-mobile-nav button.active { color: #3478f6 !important; background: rgba(52,120,246,.1) !important; }
+  #root .ck-app.dark .ck-mobile-nav button.active { color: #91bdff !important; }
+  #root .ck-app .ck-content { padding: 22px 16px calc(112px + env(safe-area-inset-bottom)) !important; }
+  #root .ck-app .ck-home-heading { min-height: 0 !important; align-items: flex-start !important; gap: 18px !important; padding: 23px 19px !important; }
+  #root .ck-app .ck-home-heading h1 { font-size: clamp(28px,8vw,36px) !important; }
+  #root .ck-app .ck-home-heading p { font-size: 13px !important; }
+  #root .ck-app .ck-home-actions { grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 10px !important; }
+  #root .ck-app .ck-create-tile { min-height: 104px !important; padding: 14px !important; grid-template-columns: 40px 1fr !important; column-gap: 10px !important; }
+  #root .ck-app .ck-create-icon { width: 40px !important; height: 40px !important; }
+  #root .ck-app .ck-template-grid { grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 11px !important; }
+  #root .ck-app .ck-template-art { height: 126px !important; }
+  #root .ck-app .ck-ai-grid { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+  #root .ck-app .ck-page-heading { align-items: flex-start !important; }
+  #root .ck-app .ck-page-heading h1 { font-size: 30px !important; }
+  #root .ck-app .ck-editor { min-height: 100dvh !important; padding-bottom: env(safe-area-inset-bottom) !important; }
+  #root .ck-app .ck-editor-topbar { position: sticky !important; top: 0 !important; z-index: 40 !important; min-height: 52px !important; padding: 6px 9px !important; gap: 6px !important; }
+  #root .ck-app .ck-editor-topbar .ck-back-button { min-width: 0 !important; padding-inline: 7px !important; font-size: 12px !important; }
+  #root .ck-app .ck-editor-topbar input { min-width: 54px !important; width: 100% !important; font-size: 13px !important; }
+  #root .ck-app .ck-save-state { display: none !important; }
+  #root .ck-app .ck-export-settings-button { display: none !important; }
+  #root .ck-app .ck-editor-main { display: flex !important; flex-direction: column !important; gap: 9px !important; padding: 9px !important; }
+  #root .ck-app .ck-preview-area { order: 1 !important; width: 100% !important; }
+  #root .ck-app .ck-preview-stage { min-height: clamp(190px,32dvh,310px) !important; max-height: 36dvh !important; }
+  #root .ck-app .ck-preview-stage video, #root .ck-app .ck-preview-frame { max-height: 36dvh !important; }
+  #root .ck-app .ck-timeline { order: 2 !important; width: 100% !important; min-height: 0 !important; }
+  #root .ck-app .ck-inspector { order: 3 !important; display: none !important; width: 100% !important; max-height: 34dvh !important; overflow-y: auto !important; }
+  #root .ck-app .ck-inspector.mobile-open { display: block !important; }
+  #root .ck-app .ck-tool-rail {
+    order: 4 !important; position: sticky !important; bottom: 0 !important; z-index: 35 !important;
+    display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important;
+    width: 100% !important; overflow-x: auto !important; gap: 4px !important;
+    padding: 7px !important; border-radius: 18px !important;
+    background: rgba(28,37,54,.96) !important; backdrop-filter: blur(20px) !important;
+  }
+  #root .ck-app .ck-tool-rail button { flex: 0 0 60px !important; min-width: 60px !important; min-height: 53px !important; gap: 4px !important; font-size: 9px !important; }
+}
+@media (max-width: 380px) {
+  #root .ck-app .ck-home-actions { grid-template-columns: 1fr !important; }
+  #root .ck-app .ck-ai-grid { grid-template-columns: 1fr !important; }
+  #root .ck-app .ck-mobile-nav button { font-size: 8px !important; }
+}
+
+#root .ck-app {
+  --g-bg: rgba(255, 255, 255, .42); --g-fill: rgba(255, 255, 255, .5); --g-edge: rgba(255, 255, 255, .7);
+  --g-spec: rgba(255, 255, 255, .9); --g-shadow: rgba(40, 52, 110, .16); --g-pill: rgba(255, 255, 255, .62);
+  --g-blur: blur(24px) saturate(190%) brightness(1.04);
+  background:
+    radial-gradient(60% 40% at 12% 8%, rgba(10, 132, 255, .32), transparent 62%),
+    radial-gradient(50% 40% at 92% 18%, rgba(191, 90, 242, .26), transparent 62%),
+    radial-gradient(60% 45% at 68% 96%, rgba(255, 159, 10, .22), transparent 62%),
+    linear-gradient(180deg, #eef3fc, #e8e4f5) fixed !important;
+}
+#root .ck-app.dark,
+#root .ck-app .ck-editor {
+  --g-bg: rgba(58, 62, 82, .4); --g-fill: rgba(255, 255, 255, .11); --g-edge: rgba(255, 255, 255, .22);
+  --g-spec: rgba(255, 255, 255, .4); --g-shadow: rgba(0, 0, 0, .5); --g-pill: rgba(255, 255, 255, .17);
+}
+#root .ck-app.dark {
+  background:
+    radial-gradient(60% 40% at 12% 8%, rgba(10, 132, 255, .34), transparent 62%),
+    radial-gradient(50% 40% at 92% 18%, rgba(147, 70, 230, .3), transparent 62%),
+    radial-gradient(60% 45% at 68% 96%, rgba(255, 120, 60, .16), transparent 62%),
+    linear-gradient(180deg, #070a14, #0b0714) fixed !important;
+}
+#root .ck-app .ck-editor,
+#root .ck-app .ck-import-stage {
+  background:
+    radial-gradient(60% 35% at 10% 0%, rgba(10, 132, 255, .3), transparent 62%),
+    radial-gradient(50% 40% at 95% 30%, rgba(147, 70, 230, .26), transparent 62%),
+    linear-gradient(180deg, #070a14, #0b0714) !important;
+}
+
+/* Glass panels */
+#root .ck-app :is(.ck-create-tile, .ck-audience-card, .ck-template-card, .ck-library-list > button, .ck-recent-project, .ck-empty-state, .ck-profile-card, .ck-ai-card, .ck-ai-notice, .ck-more-tool-card, .ck-media-item, .ck-sidebar, .ck-import-plus-card, .ck-tool-rail, .ck-inspector, .ck-timeline, .ck-search, .ck-effect-option) {
+  background: var(--g-bg) !important;
+  -webkit-backdrop-filter: var(--g-blur) !important;
+  backdrop-filter: var(--g-blur) !important;
+  border: .5px solid var(--g-edge) !important;
+  border-radius: 22px !important;
+  box-shadow: inset 0 1px 0 var(--g-spec), inset 0 -1px 0 rgba(255, 255, 255, .08), inset 0 0 22px rgba(255, 255, 255, .05), 0 10px 30px var(--g-shadow) !important;
+}
+#root .ck-app :is(.ck-media-item, .ck-effect-option, .ck-more-tool-card) { border-radius: 16px !important; }
+#root .ck-app .ck-search { border-radius: 999px !important; }
+#root .ck-app :is(.ck-media-item.active, .ck-effect-option.active) { box-shadow: inset 0 0 0 2px var(--i-blue), 0 6px 18px var(--g-shadow) !important; }
+
+/* Glass bars and sheets */
+#root .ck-app :is(.ck-topbar, .ck-editor-topbar, .ck-import-stage-header) {
+  background: var(--g-bg) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(200%) !important;
+  backdrop-filter: blur(30px) saturate(200%) !important;
+  border: 0 !important;
+  border-bottom: .5px solid var(--g-edge) !important;
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, .06), 0 6px 24px var(--g-shadow) !important;
+}
+#root .ck-app .ck-settings-sheet {
+  background: var(--g-bg) !important;
+  -webkit-backdrop-filter: blur(40px) saturate(210%) !important;
+  backdrop-filter: blur(40px) saturate(210%) !important;
+  border: .5px solid var(--g-edge) !important;
+  border-radius: 28px !important;
+  box-shadow: inset 0 1px 0 var(--g-spec), 0 24px 60px rgba(0, 0, 0, .35) !important;
+}
+#root .ck-app .ck-settings-backdrop { background: rgba(10, 14, 28, .35) !important; -webkit-backdrop-filter: blur(6px) !important; backdrop-filter: blur(6px) !important; }
+#root .ck-app .ck-toast {
+  background: var(--g-bg) !important;
+  -webkit-backdrop-filter: var(--g-blur) !important;
+  backdrop-filter: var(--g-blur) !important;
+  border: .5px solid var(--g-edge) !important;
+  border-radius: 22px !important;
+  box-shadow: inset 0 1px 0 var(--g-spec), 0 12px 34px var(--g-shadow) !important;
+}
+
+/* Floating capsule tab bar */
+#root .ck-app .ck-mobile-nav {
+  left: 0 !important; right: 0 !important;
+  width: calc(100% - 28px) !important; max-width: 440px !important; margin: 0 auto !important;
+  bottom: calc(10px + env(safe-area-inset-bottom)) !important;
+  min-height: 64px !important; padding: 6px !important; gap: 2px;
+  border: .5px solid var(--g-edge) !important; border-radius: 34px !important;
+  background: var(--g-bg) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(210%) brightness(1.05) !important;
+  backdrop-filter: blur(30px) saturate(210%) brightness(1.05) !important;
+  box-shadow: inset 0 1px 0 var(--g-spec), inset 0 0 20px rgba(255, 255, 255, .06), 0 14px 38px var(--g-shadow) !important;
+}
+#root .ck-app .ck-mobile-nav button { border-radius: 26px !important; }
+#root .ck-app .ck-mobile-nav button.active {
+  background: var(--g-pill) !important;
+  box-shadow: inset 0 1px 0 var(--g-spec), 0 2px 10px rgba(0, 0, 0, .08) !important;
+}
+#root .ck-app .ck-content { padding-bottom: calc(110px + env(safe-area-inset-bottom)) !important; }
+#root .ck-app .ck-toast { bottom: calc(92px + env(safe-area-inset-bottom)) !important; }
+
+/* Tinted glass buttons */
+#root .ck-app :is(.ck-primary-button, .ck-apply-button, .ck-create-button, .ck-export-button) {
+  background: linear-gradient(180deg, rgba(72, 160, 255, .96), rgba(10, 110, 235, .94)) !important;
+  border: .5px solid rgba(255, 255, 255, .5) !important;
+  border-radius: 999px !important;
+  color: #fff !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), 0 8px 22px rgba(10, 132, 255, .38) !important;
+}
+#root .ck-app :is(.ck-secondary-button, .ck-import-button, .ck-add-media-button, .ck-switch-pro, .ck-back-button, .ck-timeline-actions button, .ck-category-strip button, .ck-option-grid button, .ck-settings-segment button, .ck-icon-button) {
+  background: var(--g-fill) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
+  backdrop-filter: blur(16px) saturate(180%) !important;
+  border: .5px solid var(--g-edge) !important;
+  border-radius: 999px !important;
+  box-shadow: inset 0 1px 0 var(--g-spec) !important;
+}
+#root .ck-app .ck-back-button { padding: 0 14px !important; min-height: 36px !important; }
+#root .ck-app .ck-option-grid button { border-radius: 14px !important; }
+#root .ck-app :is(.ck-category-strip button.active, .ck-option-grid button.active, .ck-settings-segment button.active) {
+  background: linear-gradient(180deg, rgba(72, 160, 255, .96), rgba(10, 110, 235, .94)) !important;
+  color: #fff !important;
+}
+#root .ck-app .ck-editor-topbar input { background: var(--g-fill) !important; border: .5px solid var(--g-edge) !important; border-radius: 999px !important; padding: 0 14px !important; }
+#root .ck-app .ck-text-input { background: var(--g-fill) !important; border: .5px solid var(--g-edge) !important; border-radius: 14px !important; }
+
+/* Editor glass details */
+#root .ck-app .ck-tool-rail button.active { background: var(--g-pill) !important; box-shadow: inset 0 1px 0 var(--g-spec) !important; border-radius: 16px !important; }
+#root .ck-app .ck-preview-area { border-radius: 22px !important; box-shadow: 0 16px 44px rgba(0, 0, 0, .45), inset 0 0 0 .5px var(--g-edge) !important; }
+#root .ck-app :is(.ck-preview-toolbar, .ck-preview-controls) { background: rgba(20, 22, 32, .55) !important; -webkit-backdrop-filter: blur(20px) saturate(180%) !important; backdrop-filter: blur(20px) saturate(180%) !important; }
+#root .ck-app :is(.ck-track-name, .ck-track-lane) { background: rgba(255, 255, 255, .06) !important; }
+#root .ck-app .ck-timeline-clip { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 3px 10px rgba(10, 80, 200, .3) !important; }
+#root .ck-app .ck-music-clip { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 3px 10px rgba(20, 140, 60, .3) !important; }
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  #root .ck-app { --g-bg: var(--i-card); --g-fill: var(--i-fill); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  #root .ck-app { --g-bg: var(--i-card); --g-fill: var(--i-fill); --g-blur: none; }
+}
