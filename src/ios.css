@@ -1,0 +1,136 @@
+/* iOS design language layer: system font, grouped surfaces, translucent bars, tab bar, native-style controls. */
+#root .ck-app {
+  --i-bg: #f2f2f7; --i-card: #ffffff; --i-card2: #f2f2f7; --i-label: #000000;
+  --i-label2: rgba(60, 60, 67, .6); --i-sep: rgba(60, 60, 67, .18); --i-blue: #007aff;
+  --i-fill: rgba(120, 120, 128, .16); --i-bar: rgba(249, 249, 249, .82);
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif;
+  background: var(--i-bg) !important;
+  color: var(--i-label);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+#root .ck-app.dark,
+#root .ck-app .ck-editor {
+  --i-bg: #000000; --i-card: #1c1c1e; --i-card2: #2c2c2e; --i-label: #ffffff;
+  --i-label2: rgba(235, 235, 245, .6); --i-sep: rgba(84, 84, 88, .6); --i-blue: #0a84ff;
+  --i-fill: rgba(120, 120, 128, .36); --i-bar: rgba(30, 30, 30, .78);
+}
+#root .ck-app button, #root .ck-app input { font-family: inherit; }
+#root .ck-app button:active:not(:disabled) { transform: scale(.97); opacity: .8; transition: transform .12s, opacity .12s; }
+#root .ck-app *::-webkit-scrollbar { display: none; }
+#root .ck-app * { scrollbar-width: none; }
+
+/* Navigation bars */
+#root .ck-app .ck-topbar,
+#root .ck-app .ck-editor-topbar,
+#root .ck-app .ck-import-stage-header {
+  background: var(--i-bar) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(20px) !important;
+  backdrop-filter: saturate(180%) blur(20px) !important;
+  border: 0 !important;
+  border-bottom: .5px solid var(--i-sep) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: var(--i-label) !important;
+}
+#root .ck-app .ck-topbar-center, #root .ck-app .ck-studio-label { display: none !important; }
+#root .ck-app .ck-brand { color: var(--i-label) !important; font-weight: 700; }
+#root .ck-app .ck-back-button { color: var(--i-blue) !important; font-size: 17px !important; }
+#root .ck-app .ck-editor-topbar input { background: transparent !important; color: var(--i-label) !important; font-size: 17px !important; font-weight: 600 !important; text-align: center; }
+#root .ck-app .ck-save-state { color: var(--i-label2) !important; font-size: 12px !important; }
+#root .ck-app .ck-export-button { background: var(--i-blue) !important; color: #fff !important; border-radius: 999px !important; min-height: 34px !important; font-size: 15px !important; font-weight: 600 !important; box-shadow: none !important; }
+
+/* Large titles */
+#root .ck-app .ck-home-heading h1, #root .ck-app .ck-page-heading h1, #root .ck-app .ck-profile-card h1 { color: var(--i-label) !important; font-size: 34px !important; font-weight: 700 !important; letter-spacing: .37px; }
+#root .ck-app .ck-home-heading p, #root .ck-app .ck-page-heading p, #root .ck-app .ck-profile-card p { color: var(--i-label2) !important; font-size: 15px !important; }
+#root .ck-app .ck-eyebrow { color: var(--i-label2) !important; font-size: 13px !important; font-weight: 600; letter-spacing: 0 !important; }
+#root .ck-app .ck-section-heading h2, #root .ck-app .ck-audience-heading h2 { color: var(--i-label) !important; font-size: 22px !important; font-weight: 700 !important; }
+#root .ck-app .ck-section-heading p, #root .ck-app .ck-audience-heading p { color: var(--i-label2) !important; }
+
+/* Grouped surfaces */
+#root .ck-app .ck-create-tile, #root .ck-app .ck-audience-card, #root .ck-app .ck-template-card,
+#root .ck-app .ck-library-list > button, #root .ck-app .ck-recent-project, #root .ck-app .ck-empty-state,
+#root .ck-app .ck-profile-card, #root .ck-app .ck-ai-card, #root .ck-app .ck-ai-notice,
+#root .ck-app .ck-more-tool-card, #root .ck-app .ck-media-item, #root .ck-app .ck-effect-option,
+#root .ck-app .ck-sidebar, #root .ck-app .ck-import-plus-card {
+  background: var(--i-card) !important;
+  color: var(--i-label) !important;
+  border: 0 !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+#root .ck-app :is(.ck-create-tile, .ck-audience-card, .ck-template-card, .ck-library-list > button, .ck-recent-project, .ck-empty-state, .ck-profile-card, .ck-ai-card, .ck-more-tool-card, .ck-media-item, .ck-effect-option, .ck-import-plus-card) b { color: var(--i-label) !important; }
+#root .ck-app :is(.ck-create-tile, .ck-audience-card, .ck-template-card, .ck-library-list > button, .ck-recent-project, .ck-empty-state, .ck-profile-card, .ck-ai-card, .ck-more-tool-card, .ck-media-item, .ck-import-plus-card) small { color: var(--i-label2) !important; }
+#root .ck-app .ck-side-link { color: var(--i-label2) !important; border-radius: 10px !important; }
+#root .ck-app .ck-side-link.active { color: var(--i-blue) !important; background: rgba(10, 132, 255, .14) !important; }
+#root .ck-app .ck-media-item.active, #root .ck-app .ck-effect-option.active { box-shadow: inset 0 0 0 2px var(--i-blue) !important; }
+
+/* Bottom tab bar */
+#root .ck-app .ck-mobile-nav {
+  position: fixed !important; left: 0 !important; right: 0 !important; bottom: 0 !important;
+  width: 100% !important; margin: 0 !important; transform: none !important;
+  display: flex !important; justify-content: space-around !important;
+  min-height: calc(49px + env(safe-area-inset-bottom)) !important;
+  padding: 6px 0 env(safe-area-inset-bottom) !important;
+  border: 0 !important; border-top: .5px solid var(--i-sep) !important; border-radius: 0 !important;
+  background: var(--i-bar) !important; box-shadow: none !important;
+  -webkit-backdrop-filter: saturate(180%) blur(20px) !important;
+  backdrop-filter: saturate(180%) blur(20px) !important;
+}
+#root .ck-app .ck-mobile-nav button { flex: 1; background: transparent !important; color: var(--i-label2) !important; border-radius: 0 !important; font-size: 10px !important; box-shadow: none !important; }
+#root .ck-app .ck-mobile-nav button.active { color: var(--i-blue) !important; background: transparent !important; }
+#root .ck-app .ck-content { padding-bottom: calc(84px + env(safe-area-inset-bottom)) !important; }
+
+/* Buttons and inputs */
+#root .ck-app .ck-primary-button, #root .ck-app .ck-apply-button, #root .ck-app .ck-create-button {
+  background: var(--i-blue) !important; color: #fff !important; border: 0 !important;
+  border-radius: 12px !important; font-weight: 600 !important; box-shadow: none !important;
+}
+#root .ck-app .ck-secondary-button, #root .ck-app .ck-import-button, #root .ck-app .ck-add-media-button, #root .ck-app .ck-switch-pro {
+  background: rgba(10, 132, 255, .15) !important; color: var(--i-blue) !important; border: 0 !important;
+  border-radius: 12px !important; font-weight: 600 !important; box-shadow: none !important;
+}
+#root .ck-app .ck-search { background: var(--i-fill) !important; border: 0 !important; border-radius: 10px !important; box-shadow: none !important; }
+#root .ck-app .ck-search input, #root .ck-app .ck-text-input { background: transparent !important; color: var(--i-label) !important; border: 0 !important; }
+#root .ck-app .ck-text-input { background: var(--i-fill) !important; border-radius: 10px !important; }
+#root .ck-app .ck-category-strip button { background: var(--i-fill) !important; color: var(--i-label) !important; border: 0 !important; border-radius: 999px !important; font-size: 14px !important; }
+#root .ck-app .ck-category-strip button.active { background: var(--i-blue) !important; color: #fff !important; }
+#root .ck-app .ck-option-grid button, #root .ck-app .ck-settings-segment button { background: var(--i-fill) !important; color: var(--i-label) !important; border: 0 !important; border-radius: 9px !important; font-size: 13px !important; }
+#root .ck-app .ck-option-grid button.active, #root .ck-app .ck-settings-segment button.active { background: var(--i-blue) !important; color: #fff !important; }
+#root .ck-app input[type='range'] { -webkit-appearance: none; appearance: none; height: 4px; border-radius: 2px; background: var(--i-fill); outline: none; }
+#root .ck-app input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .35), 0 0 0 .5px rgba(0, 0, 0, .1); }
+#root .ck-app input[type='range']::-moz-range-thumb { width: 28px; height: 28px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .35); }
+
+/* Editor */
+#root .ck-app .ck-editor, #root .ck-app .ck-import-stage { background: var(--i-bg) !important; }
+#root .ck-app .ck-tool-rail, #root .ck-app .ck-inspector, #root .ck-app .ck-timeline {
+  background: var(--i-card) !important; border: 0 !important; border-radius: 14px !important; box-shadow: none !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+#root .ck-app .ck-tool-rail button { background: transparent !important; color: var(--i-label2) !important; font-size: 10px !important; box-shadow: none !important; }
+#root .ck-app .ck-tool-rail button.active { color: var(--i-blue) !important; background: rgba(10, 132, 255, .16) !important; }
+#root .ck-app .ck-tool-rail button:first-child { color: var(--i-blue) !important; }
+#root .ck-app .ck-inspector-heading { background: transparent !important; border-bottom: .5px solid var(--i-sep) !important; }
+#root .ck-app .ck-inspector-heading b, #root .ck-app .ck-timeline-top b { color: var(--i-label) !important; font-size: 17px !important; }
+#root .ck-app .ck-inspector-heading span, #root .ck-app .ck-control-label, #root .ck-app .ck-inspector-label, #root .ck-app .ck-inspector-note, #root .ck-app .ck-inspector-empty, #root .ck-app .ck-timeline-top small, #root .ck-app .ck-ruler, #root .ck-app .ck-playhead-readout, #root .ck-app .ck-playhead-readout small, #root .ck-app .ck-settings-footnote { color: var(--i-label2) !important; }
+#root .ck-app .ck-control-label b, #root .ck-app .ck-playhead-readout b { color: var(--i-blue) !important; }
+#root .ck-app .ck-preview-area { background: #000 !important; border: 0 !important; border-radius: 14px !important; }
+#root .ck-app .ck-preview-toolbar, #root .ck-app .ck-preview-controls { background: rgba(28, 28, 30, .85) !important; color: #fff !important; }
+#root .ck-app .ck-timeline-top { background: transparent !important; border-bottom: .5px solid var(--i-sep) !important; }
+#root .ck-app .ck-timeline-actions button { background: var(--i-fill) !important; color: var(--i-blue) !important; border: 0 !important; border-radius: 8px !important; font-size: 11px !important; }
+#root .ck-app .ck-timeline-actions button:disabled { opacity: .35; }
+#root .ck-app .ck-track-name { background: var(--i-card2) !important; color: var(--i-label2) !important; }
+#root .ck-app .ck-track-lane { background: var(--i-card2) !important; }
+#root .ck-app .ck-timeline-clip { background: linear-gradient(135deg, #0a84ff, #5e5ce6) !important; border: 0 !important; border-radius: 8px !important; }
+#root .ck-app .ck-music-clip { background: linear-gradient(135deg, #30d158, #1fa245) !important; border: 0 !important; color: #fff !important; }
+#root .ck-app .ck-music-clip b, #root .ck-app .ck-music-clip small { color: #fff !important; }
+
+/* Sheets and toasts */
+#root .ck-app .ck-settings-backdrop { background: rgba(0, 0, 0, .4) !important; }
+#root .ck-app .ck-settings-sheet { background: var(--i-card) !important; color: var(--i-label) !important; border: 0 !important; border-radius: 14px !important; }
+#root .ck-app .ck-settings-sheet h2, #root .ck-app .ck-settings-row b { color: var(--i-label) !important; }
+#root .ck-app .ck-settings-row small, #root .ck-app .ck-settings-value { color: var(--i-label2) !important; }
+#root .ck-app .ck-toast { background: var(--i-bar) !important; color: var(--i-label) !important; border: .5px solid var(--i-sep) !important; border-radius: 14px !important; -webkit-backdrop-filter: saturate(180%) blur(20px) !important; backdrop-filter: saturate(180%) blur(20px) !important; }
+#root .ck-app .ck-toast button { color: var(--i-blue) !important; }
