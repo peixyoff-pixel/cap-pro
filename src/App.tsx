@@ -1030,7 +1030,7 @@ function App() {
         });
         const link = document.createElement('a');
         link.href = url;
-        link.download = (project || 'cap-kai-edit').replace(/[^a-z0-9-_]/gi, '-') + '.webm';
+        link.download = (project || 'cap-pro-edit').replace(/[^a-z0-9-_]/gi, '-') + '.webm';
         link.click();
         stream.getTracks().forEach((track) => track.stop());
         setExporting(false);
@@ -1342,7 +1342,7 @@ function App() {
       });
       const link = document.createElement('a');
       link.href = url;
-      link.download = (project || 'cap-kai-edit').replace(/[^a-z0-9-_]/gi, '-') + '.webm';
+      link.download = (project || 'cap-pro-edit').replace(/[^a-z0-9-_]/gi, '-') + '.webm';
       link.click();
       setNotice('Full timeline exported as a WebM video.');
     } catch (error) {
@@ -1433,7 +1433,7 @@ function App() {
           <header className="ck-topbar">
             <button className="ck-brand" onClick={() => setTab('Home')}>
               <span className="ck-brand-mark"><span className="ck-brand-glyph">K</span></span>
-              <span>CAP KAI</span>
+              <span>CAP PRO</span>
             </button>
             <div className="ck-topbar-center">CREATIVE STUDIO · EDIT WITH INTENT</div>
             <div className="ck-topbar-actions">
@@ -1450,7 +1450,7 @@ function App() {
                   <Icon size={18} /><span>{label}</span>
                 </button>
               ))}
-              <div className="ck-sidebar-foot"><span className="ck-avatar">K</span><span><b>Creator workspace</b><small>CAP KAI</small></span><MoreHorizontal size={17} /></div>
+              <div className="ck-sidebar-foot"><span className="ck-avatar">K</span><span><b>Creator workspace</b><small>CAP PRO</small></span><MoreHorizontal size={17} /></div>
             </aside>
 
             {tab === 'Home' && (
@@ -1556,7 +1556,7 @@ function App() {
 
             {tab === 'Me' && (
               <main className="ck-content">
-                <div className="ck-profile-card"><span className="ck-profile-avatar"><Clapperboard size={28} /></span><span className="ck-eyebrow">CREATOR WORKSPACE</span><h1>CAP KAI</h1><p>Personal editing workspace · saved on this device</p><div className="ck-profile-stat"><b>{clips.length}</b><small>Timeline segments in your active project</small></div></div>
+                <div className="ck-profile-card"><span className="ck-profile-avatar"><Clapperboard size={28} /></span><span className="ck-eyebrow">CREATOR WORKSPACE</span><h1>CAP PRO</h1><p>Personal editing workspace · saved on this device</p><div className="ck-profile-stat"><b>{clips.length}</b><small>Timeline segments in your active project</small></div></div>
                 <section className="ck-home-section ck-profile-actions">
                   <button type="button" className="ck-secondary-button" onClick={() => { setTab('Edit'); setPanel('Media'); setMobilePanelOpen(true); }}> <Film size={16} /> Open editor</button>
                   <button type="button" className="ck-secondary-button" onClick={() => setTab('Library')}><ImageIcon size={16} /> Open media library</button>
@@ -1572,7 +1572,7 @@ function App() {
         <main className="ck-import-stage">
           <header className="ck-import-stage-header">
             <button type="button" className="ck-back-button" onClick={() => { setProjectImportStage(false); setTab('Home'); setNotice(''); }}><ChevronLeft size={18} /> Projects</button>
-            <span className="ck-import-stage-brand"><Clapperboard size={18} /> CAP KAI</span>
+            <span className="ck-import-stage-brand"><Clapperboard size={18} /> CAP PRO</span>
           </header>
           <section className="ck-import-stage-content">
             <span className="ck-import-stage-kicker">NEW PROJECT</span>
@@ -1594,7 +1594,7 @@ function App() {
             <input value={project} onChange={(event) => setProject(event.target.value)} aria-label="Project name" />
             <span className="ck-save-state"><Check size={14} /> {saveState}</span>
             <button className="ck-secondary-button ck-export-settings-button" onClick={() => setExportSettingsOpen(true)} disabled={exporting}><Settings2 size={15} /> Export setup</button>
-            {exportUrl && <a className="ck-secondary-button" href={exportUrl} download={(project || 'cap-kai-edit').replace(/[^a-z0-9-_]/gi, '-') + '.webm'} style={{ textDecoration: 'none' }} aria-label="Save exported video"><Download size={15} /> Save video</a>}
+            {exportUrl && <a className="ck-secondary-button" href={exportUrl} download={(project || 'cap-pro-edit').replace(/[^a-z0-9-_]/gi, '-') + '.webm'} style={{ textDecoration: 'none' }} aria-label="Save exported video"><Download size={15} /> Save video</a>}
             <button className="ck-export-button" onClick={exportTimeline} disabled={!clips.length || exporting}><Download size={16} />{exporting ? 'Exporting ' + exportProgress + '%' : 'Export'}</button>
           </header>
 
@@ -1775,7 +1775,7 @@ function App() {
                     <label className="ck-control-label">Opacity <b>{Math.round(activeMotion.opacity)}%</b><input type="range" min="0" max="100" step="1" value={Math.round(activeMotion.opacity)} onChange={(event) => updateMotionKeyframe(active.id, 'opacity', Number(event.target.value))} /></label>
                     <button className="ck-secondary-button" onClick={removeMotionKeyframe} disabled={!hasMotionKeyframe}>Remove keyframe at playhead</button>
                     <button className="ck-secondary-button" onClick={() => patch(active.id, { keyframes: [] })} disabled={!active.keyframes?.length}>Clear all keyframes</button>
-                    <p className="ck-inspector-note">Move the playhead to another moment, then add another keyframe with different values. CAP KAI smoothly interpolates scale, rotation and opacity between keyframes in preview and export.</p>
+                    <p className="ck-inspector-note">Move the playhead to another moment, then add another keyframe with different values. CAP PRO smoothly interpolates scale, rotation and opacity between keyframes in preview and export.</p>
                   </> : <div className="ck-inspector-empty">Select a clip to animate its motion.</div>}
                 </div>
               )}
@@ -1921,7 +1921,7 @@ function App() {
               <span><b>Export format</b><small>Video export uses WebM when supported by your browser.</small></span>
               <span className="ck-settings-value">WebM</span>
             </div>
-            <p className="ck-settings-footnote">CAP KAI · Personal video editor</p>
+            <p className="ck-settings-footnote">CAP PRO · Personal video editor</p>
           </section>
         </div>
       )}
