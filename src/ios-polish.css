@@ -274,3 +274,78 @@
   #root .ck-app .ck-ai-grid { grid-template-columns: 1fr !important; }
   #root .ck-app .ck-mobile-nav button { font-size: 8px !important; }
 }
+
+
+/* Cap Pro reference-inspired home and editor polish */
+#root .ck-app .ck-quick-tools {
+  display: grid !important;
+  grid-template-columns: repeat(4,minmax(0,1fr)) !important;
+  gap: 11px !important;
+  margin: 0 0 18px !important;
+}
+#root .ck-app .ck-quick-tools button {
+  min-width: 0 !important;
+  min-height: 94px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  padding: 13px !important;
+  text-align: left !important;
+  color: var(--ios-text) !important;
+  background: var(--ios-card) !important;
+  border: 1px solid var(--ios-separator) !important;
+  border-radius: 17px !important;
+  box-shadow: 0 5px 18px rgba(25,45,75,.055), inset 0 1px 0 rgba(255,255,255,.72) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(165%) !important;
+  backdrop-filter: blur(20px) saturate(165%) !important;
+}
+#root .ck-app.dark .ck-quick-tools button {
+  box-shadow: 0 7px 20px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.06) !important;
+}
+#root .ck-app .ck-quick-tools button svg { color: var(--ios-blue) !important; }
+#root .ck-app .ck-quick-tools button b { font-size: 12px !important; font-weight: 720 !important; }
+#root .ck-app .ck-quick-tools button small { color: var(--ios-muted) !important; font-size: 10px !important; line-height: 1.25 !important; }
+#root .ck-app .ck-home-heading {
+  min-height: 156px !important;
+  align-items: center !important;
+  border: 1px solid rgba(255,255,255,.54) !important;
+  background: linear-gradient(118deg,#64d7e8 0%,#43bce8 48%,#4389ee 100%) !important;
+  box-shadow: 0 13px 32px rgba(38,151,220,.20), inset 0 1px 0 rgba(255,255,255,.48) !important;
+}
+#root .ck-app .ck-home-heading :is(h1,p,.ck-eyebrow) { color: #fff !important; }
+#root .ck-app .ck-home-heading .ck-eyebrow { opacity: .88 !important; }
+#root .ck-app .ck-home-heading h1 { max-width: 620px !important; }
+#root .ck-app .ck-home-heading .ck-primary-button {
+  flex: 0 0 auto !important;
+  min-height: 52px !important;
+  padding-inline: 22px !important;
+  border: 1px solid rgba(255,255,255,.48) !important;
+  background: rgba(255,255,255,.20) !important;
+  box-shadow: 0 5px 18px rgba(0,65,145,.13), inset 0 1px 0 rgba(255,255,255,.36) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+  backdrop-filter: blur(18px) !important;
+}
+#root .ck-app .ck-home-actions,
+#root .ck-app .ck-audience-section { display: none !important; }
+#root .ck-app .ck-recent-project { min-height: 78px !important; }
+#root .ck-app .ck-template-row { gap: 12px !important; }
+#root .ck-app .ck-editor-topbar .ck-export-button { min-width: 82px !important; }
+#root .ck-app .ck-preview-area { box-shadow: 0 12px 34px rgba(0,0,0,.24) !important; }
+#root .ck-app .ck-timeline { min-height: 190px !important; }
+#root .ck-app .ck-timeline-clip { border: 1px solid rgba(89,183,255,.52) !important; }
+#root .ck-app .ck-tool-rail { scrollbar-width: none !important; }
+#root .ck-app .ck-tool-rail::-webkit-scrollbar { display: none !important; }
+@media (max-width: 900px) {
+  #root .ck-app .ck-quick-tools { grid-template-columns: repeat(4,minmax(0,1fr)) !important; gap: 7px !important; }
+  #root .ck-app .ck-quick-tools button { min-height: 82px !important; padding: 9px 7px !important; align-items: center !important; text-align: center !important; }
+  #root .ck-app .ck-quick-tools button svg { width: 19px !important; height: 19px !important; }
+  #root .ck-app .ck-quick-tools button b { font-size: 10px !important; }
+  #root .ck-app .ck-quick-tools button small { font-size: 9px !important; }
+  #root .ck-app .ck-home-heading { min-height: 150px !important; flex-direction: column !important; align-items: stretch !important; }
+  #root .ck-app .ck-home-heading .ck-primary-button { align-self: flex-start !important; }
+}
+@media (max-width: 380px) {
+  #root .ck-app .ck-quick-tools { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+}
