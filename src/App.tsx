@@ -1455,6 +1455,12 @@ function App() {
 
             {tab === 'Home' && (
               <main className="ck-content ck-home">
+                <div className="ck-quick-tools" aria-label="Quick tools">
+                  <button type="button" onClick={startNew}><Plus size={21} /><b>New project</b><small>Start an edit</small></button>
+                  <button type="button" onClick={() => setTab('Templates')}><Clapperboard size={21} /><b>Templates</b><small>Explore styles</small></button>
+                  <button type="button" onClick={() => inputRef.current?.click()}><Upload size={21} /><b>Import media</b><small>Photos & videos</small></button>
+                  <button type="button" onClick={() => setTab('AI Lab')}><Sparkles size={21} /><b>AI Lab</b><small>Editing helpers</small></button>
+                </div>
                 <div className="ck-home-heading">
                   <div><span className="ck-eyebrow">MADE FOR EVERY KIND OF CREATOR</span><h1>Ideas in. Iconic edits out.</h1><p>Start fast with ready-made styles. Go deeper with a timeline that puts you in control.</p></div>
                   <button className="ck-primary-button" onClick={startNew}><Plus size={17} /> New project</button>
